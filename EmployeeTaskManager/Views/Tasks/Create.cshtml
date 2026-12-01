@@ -1,0 +1,52 @@
+﻿@model EmployeeTaskManager.ViewModels.TaskCreateVM
+
+@{
+    ViewData["Title"] = "Assign New Task";
+}
+
+<div class="form-page">
+    <section class="task-card form-card">
+        <h1 class="page-title mb-4">Assign New Task</h1>
+
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Description" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="EmployeeId" class="form-label"></label>
+                <select asp-for="EmployeeId" asp-items="Model.Employees" class="form-select">
+                    <option value="0">-- Select Employee --</option>
+                </select>
+                <span asp-validation-for="EmployeeId" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Deadline" class="form-label"></label>
+                <input asp-for="Deadline" type="datetime-local" class="form-control" />
+                <span asp-validation-for="Deadline" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="PdfFile" class="form-label"></label>
+                <input asp-for="PdfFile" type="file" accept=".pdf" class="form-control" />
+                <span asp-validation-for="PdfFile" class="text-danger small"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Create Task</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+        </form>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

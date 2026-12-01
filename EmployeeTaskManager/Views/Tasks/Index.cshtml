@@ -1,0 +1,78 @@
+﻿@model IEnumerable<EmployeeTaskManager.ViewModels.TaskListVM>
+
+@{
+    ViewData["Title"] = "Employee Tasks";
+}
+
+<div class="tasks-page">
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div id="toast-message" data-message="@TempData["SuccessMessage"]" hidden></div>
+    }
+    <section class="task-card">
+        <div class="tasks-header">
+            <div>
+                <h1 class="page-title">Employee Tasks</h1>
+                <p class="text-muted mb-0">Manage and track assigned employee tasks</p>
+            </div>
+            <a asp-action="Create" class="btn btn-primary">+ Assign New Task</a>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-info text-center">
+                No tasks found yet. Click <strong>"Assign New Task"</strong> to create the first one.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle task-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Description</th>
+                            <th>Assigned To</th>
+                            <th>Department</th>
+                            <th>Deadline</th>
+                            <th>Attachment (PDF)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@item.Title</td>
+                                <td>@item.Description</td>
+                                <td>@item.EmployeeName</td>
+                                <td><span class="department-badge">@item.Department</span></td>
+                                <td>@item.Deadline.ToString("MMM dd, yyyy - hh:mm tt")</td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.PdfFileName))
+                                    {
+                                        <a href="~/uploads/pdfs/@item.PdfFileName" target="_blank" class="btn btn-sm btn-outline-primary pdf-badge">
+                                            View PDF
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">No PDF</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="task-actions">
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline delete-form" data-title="@item.Title">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+</div>

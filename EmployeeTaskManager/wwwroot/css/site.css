@@ -1,0 +1,253 @@
+html {
+    font-size: 16px;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background: #F9FAFB;
+    color: #111827;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.app-shell {
+    display: flex;
+    flex-direction: column;
+}
+
+.page-content {
+    flex: 1 0 auto;
+    padding-top: 2rem;
+    padding-bottom: 2.5rem;
+}
+
+.app-navbar {
+    min-height: 60px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.navbar-brand {
+    color: #111827;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.navbar-brand:hover,
+.navbar-brand:focus {
+    color: #111827;
+}
+
+.app-navbar .nav-link {
+    padding: 0.65rem 0.85rem;
+    color: #6B7280;
+}
+
+.app-navbar .nav-link:hover,
+.app-navbar .nav-link:focus {
+    color: #2563EB;
+}
+
+.app-footer {
+    flex-shrink: 0;
+    padding: 1rem 0;
+    background: #FFFFFF;
+    border-top: 1px solid #E5E7EB;
+    color: #6B7280;
+    font-size: 0.875rem;
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.2);
+    border-color: #2563EB;
+}
+
+.btn-primary {
+    background-color: #2563EB;
+    border-color: #2563EB;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: #1D4ED8;
+    border-color: #1D4ED8;
+}
+
+.btn-outline-primary {
+    color: #2563EB;
+    border-color: #2563EB;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+    background-color: #2563EB;
+    border-color: #2563EB;
+    color: #FFFFFF;
+}
+
+.text-muted {
+    color: #6B7280 !important;
+}
+
+.welcome-panel {
+    max-width: 680px;
+    margin: 5rem auto;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+}
+
+.welcome-title {
+    margin-bottom: 0.75rem;
+    color: #111827;
+    font-size: 2.25rem;
+    font-weight: 600;
+}
+
+.welcome-lead {
+    margin-bottom: 0.5rem;
+    color: #374151;
+    font-size: 1.15rem;
+}
+
+.tasks-page {
+    width: 100%;
+}
+
+.task-card {
+    padding: 1.5rem;
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 4px;
+}
+
+.tasks-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.page-title {
+    margin-top: 0;
+    color: #111827;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.task-table {
+    margin-bottom: 0;
+    color: #374151;
+    border-color: #E5E7EB;
+}
+
+.task-table thead th {
+    padding: 0.8rem 0.75rem;
+    background: #F9FAFB;
+    color: #374151;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.task-table tbody td {
+    padding: 0.8rem 0.75rem;
+    border-color: #E5E7EB;
+    vertical-align: middle;
+}
+
+.task-table tbody tr:hover {
+    background-color: #F9FAFB;
+}
+
+.tasks-page .alert-info {
+    background: #F9FAFB;
+    border-color: #E5E7EB;
+    color: #4B5563;
+}
+
+.department-badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    background: #F3F4F6;
+    border: 1px solid #E5E7EB;
+    border-radius: 3px;
+    color: #4B5563;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.pdf-badge {
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.task-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.form-page {
+    width: 100%;
+}
+
+.form-card {
+    width: min(100%, 720px);
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.form-card .form-label {
+    margin-bottom: 0.4rem;
+    color: #374151;
+    font-weight: 500;
+}
+
+.form-card .form-control,
+.form-card .form-select {
+    min-height: 42px;
+    border-color: #D1D5DB;
+    border-radius: 4px;
+}
+
+.form-card textarea.form-control {
+    min-height: 96px;
+}
+
+.form-card .form-control:focus,
+.form-card .form-select:focus {
+    border-color: #2563EB;
+}
+
+@media (max-width: 767.98px) {
+    .page-content {
+        padding-top: 1.25rem;
+        padding-bottom: 1.5rem;
+    }
+
+    .welcome-panel {
+        margin: 2.5rem auto;
+        padding: 1.5rem 0.5rem;
+    }
+
+    .welcome-title {
+        font-size: 1.9rem;
+    }
+
+    .tasks-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .task-card,
+    .form-card {
+        padding: 1.25rem;
+    }
+}
